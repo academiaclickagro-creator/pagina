@@ -109,7 +109,52 @@ ON public.pedidos_digital FOR DELETE
 TO anon, authenticated
 USING (true);
 
--- 5. HABILITAR REALTIME (Sincronización instantánea con el panel de administración)
+-- 5. TABLA: productos_precios (Configuración de precios y cuotas desde el Panel Admin)
+CREATE TABLE IF NOT EXISTS public.productos_precios (
+    id TEXT PRIMARY KEY, -- 'fisica' | 'digital'
+    nombre TEXT NOT NULL,
+    precio NUMERIC NOT NULL CHECK (precio > 0),
+    cuotas_max INTEGER NOT NULL DEFAULT 1 CHECK (cuotas_max >= 1 AND cuotas_max <= 24),
+    etiqueta TEXT DEFAULT '',
+    activo BOOLEAN NOT NULL DEFAULT TRUE,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
+    updated_by TEXT DEFAULT ''
+);
+
+INSERT INTO public.productos_precios (id, nombre, precio, cuotas_max, etiqueta, activo, updated_by)
+VALUES
+    ('fisica', 'Agenda Agro 2027 – Edición Física Anillada', 150000, 3, 'Envío Gratuito a Domicilio', TRUE, 'sistema'),
+    ('digital', 'Agenda Agro 2027 – Edición Digital Editable (PDF)', 50000, 2, 'Entrega Inmediata · PDF', TRUE, 'sistema')
+ON CONFLICT (id) DO NOTHING;
+
+ALTER TABLE public.productos_precios ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Permitir lectura pública de precios" ON public.productos_precios;
+CREATE POLICY "Permitir lectura pública de precios"
+ON public.productos_precios FOR SELECT
+TO anon, authenticated
+USING (true);
+
+DROP POLICY IF EXISTS "Permitir inserción de precios desde admin" ON public.productos_precios;
+CREATE POLICY "Permitir inserción de precios desde admin"
+ON public.productos_precios FOR INSERT
+TO anon, authenticated
+WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Permitir actualización de precios desde admin" ON public.productos_precios;
+CREATE POLICY "Permitir actualización de precios desde admin"
+ON public.productos_precios FOR UPDATE
+TO anon, authenticated
+USING (true)
+WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Permitir eliminación de precios desde admin" ON public.productos_precios;
+CREATE POLICY "Permitir eliminación de precios desde admin"
+ON public.productos_precios FOR DELETE
+TO anon, authenticated
+USING (true);
+
+-- 6. HABILITAR REALTIME (Sincronización instantánea con el panel de administración y tienda)
 DO $$
 BEGIN
   BEGIN
@@ -119,6 +164,11 @@ BEGIN
   END;
   BEGIN
     ALTER PUBLICATION supabase_realtime ADD TABLE public.pedidos_digital;
+  EXCEPTION WHEN duplicate_object THEN
+    NULL;
+  END;
+  BEGIN
+    ALTER PUBLICATION supabase_realtime ADD TABLE public.productos_precios;
   EXCEPTION WHEN duplicate_object THEN
     NULL;
   END;

@@ -1691,7 +1691,7 @@
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
               </svg>
-              Ver Edición Física ($150.000)
+              Ver Edición Física (<span id="hero-fisica-price">$150.000</span>)
             </a>
           </div>
 
@@ -2069,7 +2069,7 @@
         <!-- Tarjeta 1: Edición Digital -->
         <article class="pricing-card">
           <div class="pricing-header">
-            <span class="pricing-tag">Entrega Inmediata · PDF</span>
+            <span id="card-digital-tag" class="pricing-tag">Entrega Inmediata · PDF</span>
             <h3>Edición Digital Editable</h3>
             <p class="pricing-desc">
               Planificador interactivo para iPad, Samsung Galaxy Tab, tablets Android y lectores PDF de computadora.
@@ -2078,10 +2078,10 @@
 
           <div class="pricing-price-wrap">
             <div class="pricing-price">
-              <span class="currency">$</span>50.000
+              <span class="currency">$</span><span id="card-digital-price">50.000</span>
               <span class="term">/ pago único</span>
             </div>
-            <div class="pricing-installments-pill">
+            <div id="card-digital-installments" class="pricing-installments-pill">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
               Posibilidad de pago en <strong>2 cuotas</strong> de $25.000
             </div>
@@ -2106,14 +2106,14 @@
             </li>
           </ul>
 
-          <button type="button" class="btn-select-plan secondary" onclick="openPurchaseModal(event, 'digital')">
+          <button id="btn-buy-digital-card" type="button" class="btn-select-plan secondary" onclick="openPurchaseModal(event, 'digital')">
             Comprar Edición Digital ($50.000)
           </button>
         </article>
 
         <!-- Tarjeta 2: Edición Física -->
         <article class="pricing-card featured">
-          <div class="pricing-badge-popular">¡Envío Gratis a Domicilio!</div>
+          <div id="card-fisica-badge" class="pricing-badge-popular">¡Envío Gratis a Domicilio!</div>
           <div class="pricing-header">
             <span class="pricing-tag">Impresa · Uso Rudo</span>
             <h3>Edición Física Anillada</h3>
@@ -2124,15 +2124,15 @@
 
           <div class="pricing-price-wrap">
             <div class="pricing-price">
-              <span class="currency">$</span>150.000
+              <span class="currency">$</span><span id="card-fisica-price">150.000</span>
               <span class="term">/ pago único</span>
             </div>
             <div class="pricing-free-shipping">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 3h15v13H1z"></path><path d="M16 8h4l3 3v5h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-              <strong>Envío Gratuito a Domicilio</strong> a todo el país
+              <strong id="card-fisica-shipping-label">Envío Gratuito a Domicilio</strong> a todo el país
             </div>
             <br />
-            <div class="pricing-installments-pill">
+            <div id="card-fisica-installments" class="pricing-installments-pill">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
               Posibilidad de pago en <strong>3 cuotas</strong> de $50.000
             </div>
@@ -2157,7 +2157,7 @@
             </li>
           </ul>
 
-          <button type="button" class="btn-select-plan primary" onclick="openPurchaseModal(event, 'fisica')">
+          <button id="btn-buy-fisica-card" type="button" class="btn-select-plan primary" onclick="openPurchaseModal(event, 'fisica')">
             Comprar Edición Física ($150.000)
           </button>
         </article>
@@ -2192,15 +2192,15 @@
           <div id="tab-opt-digital" class="modal-tab-card active" onclick="switchModalEdition('digital')">
             <span class="modal-tab-pill green">Digital · Entrega Inmediata</span>
             <div class="modal-tab-title">Edición Digital</div>
-            <div class="modal-tab-price">$50.000</div>
-            <div class="modal-tab-installments">Hasta 2 cuotas fijas</div>
+            <div id="modal-tab-digital-price" class="modal-tab-price">$50.000</div>
+            <div id="modal-tab-digital-installments" class="modal-tab-installments">Hasta 2 cuotas fijas</div>
           </div>
 
           <div id="tab-opt-fisica" class="modal-tab-card" onclick="switchModalEdition('fisica')">
             <span class="modal-tab-pill blue">¡Envío Gratis a Domicilio!</span>
             <div class="modal-tab-title">Edición Física</div>
-            <div class="modal-tab-price">$150.000</div>
-            <div class="modal-tab-installments">Hasta 3 cuotas fijas</div>
+            <div id="modal-tab-fisica-price" class="modal-tab-price">$150.000</div>
+            <div id="modal-tab-fisica-installments" class="modal-tab-installments">Hasta 3 cuotas fijas</div>
           </div>
         </div>
 
@@ -2208,7 +2208,7 @@
         <form id="form-digital" class="purchase-form active" onsubmit="submitDigitalOrder(event)">
           <div class="modal-summary-banner">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-            <div>
+            <div id="modal-digital-summary">
               <strong>Edición Digital Editable:</strong> Valor <strong>$50.000</strong> (en hasta <strong>2 cuotas</strong>). Transferencia bancaria al alias <code>CLICKAGRO</code> (Titular: MARIAELINAPIRIZ). Enviá tu comprobante al WhatsApp <strong>+54 11 2366-3993</strong> para recibir el archivo <code>Agenda agro 2027.pdf</code> a tu email.
             </div>
           </div>
@@ -2241,9 +2241,9 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-submit-order">
+          <button id="btn-submit-digital" type="submit" class="btn-submit-order">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            Comprar Edición Digital ($50.000) por WhatsApp
+            <span id="btn-submit-digital-text">Comprar Edición Digital ($50.000) por WhatsApp</span>
           </button>
         </form>
 
@@ -2251,7 +2251,7 @@
         <form id="form-fisica" class="purchase-form" onsubmit="submitPhysicalOrder(event)">
           <div class="modal-summary-banner" style="background: #eff6ff; border-color: #bfdbfe; color: #1e40af;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-            <div>
+            <div id="modal-fisica-summary">
               <strong>Edición Física Impresa:</strong> Valor <strong>$150.000</strong> con <strong>Envío Gratuito a Domicilio</strong> (en hasta <strong>3 cuotas</strong>). Transferencia al alias <code>CLICKAGRO</code> (Titular: MARIAELINAPIRIZ). Ingresá los datos del destinatario para generar la guía postal y coordinar el despacho al <strong>+54 11 2366-3993</strong>.
             </div>
           </div>
@@ -2317,9 +2317,9 @@
             <input type="text" id="fis-notas" class="form-control" placeholder="Ej: Dejar en portería / Tranquera verde sobre ruta" />
           </div>
 
-          <button type="submit" class="btn-submit-order">
+          <button id="btn-submit-fisica" type="submit" class="btn-submit-order">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            Confirmar Pedido Físico ($150.000 - Envío Gratis) por WhatsApp
+            <span id="btn-submit-fisica-text">Confirmar Pedido Físico ($150.000 - Envío Gratis) por WhatsApp</span>
           </button>
         </form>
 
@@ -2364,10 +2364,10 @@
               ¡Podés elegir el formato que mejor se adapte a tu trabajo!
             </p>
             <p>
-              • <strong>Formato Digital Editable ($50.000):</strong> Es un archivo interactivo en PDF (<code>Agenda agro 2027.pdf</code>) con solapas hipervinculadas diseñado para iPad, Samsung Galaxy Tab y tablets. Podés abonarlo en hasta <strong>2 cuotas</strong> y lo recibís directamente en tu correo electrónico de forma inmediata.
+              • <strong>Formato Digital Editable (<span id="faq-digital-price">$50.000</span>):</strong> Es un archivo interactivo en PDF (<code>Agenda agro 2027.pdf</code>) con solapas hipervinculadas diseñado para iPad, Samsung Galaxy Tab y tablets. <span id="faq-digital-cuotas">Podés abonarlo en hasta <strong>2 cuotas</strong></span> y lo recibís directamente en tu correo electrónico de forma inmediata.
             </p>
             <p>
-              • <strong>Formato Físico Impreso ($150.000):</strong> Libro agenda anillado de alta durabilidad con tapas duras reforzadas y papel de alto gramaje para uso diario en la camioneta y la manga. Cuenta con <strong>Envío Gratuito a Domicilio</strong> a todo el país y posibilidad de pago en hasta <strong>3 cuotas</strong>.
+              • <strong>Formato Físico Impreso (<span id="faq-fisica-price">$150.000</span>):</strong> Libro agenda anillado de alta durabilidad con tapas duras reforzadas y papel de alto gramaje para uso diario en la camioneta y la manga. Cuenta con <strong>Envío Gratuito a Domicilio</strong> a todo el país y <span id="faq-fisica-cuotas">posibilidad de pago en hasta <strong>3 cuotas</strong></span>.
             </p>
             <p>
               Para adquirir cualquiera de las dos versiones comunicate al número <strong>11 2366 3993</strong>.
@@ -2383,7 +2383,7 @@
           </button>
           <div class="faq-answer">
             <p>
-              Es un <strong>pago único anual</strong>, no hay suscripciones automáticas ni cargos ocultos. Además contás con facilidades de financiación: la Edición Digital ($50.000) se puede abonar en hasta <strong>2 cuotas</strong>, y la Edición Física ($150.000 con envío gratis) en hasta <strong>3 cuotas</strong>. Comunicate al <strong>11 2366 3993</strong> para coordinar el medio de pago que prefieras.
+              Es un <strong>pago único anual</strong>, no hay suscripciones automáticas ni cargos ocultos. Además contás con facilidades de financiación: la Edición Digital (<span id="faq2-digital-price">$50.000</span>) <span id="faq2-digital-cuotas">se puede abonar en hasta <strong>2 cuotas</strong></span>, y la Edición Física (<span id="faq2-fisica-price">$150.000</span> con envío gratis) <span id="faq2-fisica-cuotas">en hasta <strong>3 cuotas</strong></span>. Comunicate al <strong>11 2366 3993</strong> para coordinar el medio de pago que prefieras.
             </p>
           </div>
         </div>
@@ -2573,6 +2573,10 @@
         submitBtn.innerHTML = '⏳ Procesando pedido en el servidor...';
       }
 
+      const currentPrices = typeof getProductPrices === 'function' ? getProductPrices() : { digital: { precio: 50000 } };
+      const digitalPrice = currentPrices.digital.precio;
+      const digitalPriceFmt = typeof formatPriceARS === 'function' ? formatPriceARS(digitalPrice) : '$' + digitalPrice.toLocaleString('es-AR');
+
       try {
         // Petición al backend en Vercel
         const response = await fetch('/api/pedidos', {
@@ -2586,7 +2590,7 @@
             telefono: tel,
             tipo: 'digital',
             cuotas: cuotas,
-            monto: 50000
+            monto: digitalPrice
           })
         });
 
@@ -2611,6 +2615,7 @@
               email: email,
               tel: tel,
               cuotas: cuotas,
+              monto: digitalPrice,
               estadoPago: 'Registrado',
               origen: 'web'
             });
@@ -2619,7 +2624,7 @@
           }
         }
 
-        const mensaje = `Hola Click Agro! Acabo de registrar mi pedido de la *Agenda Agro 2027 (Edición Digital Editable)* por $50.000.
+        const mensaje = `Hola Click Agro! Acabo de registrar mi pedido de la *Agenda Agro 2027 (Edición Digital Editable)* por ${digitalPriceFmt}.
 
 📋 *Datos del Comprador:*
 • *ID Pedido:* ${data.pedido?.id || 'DIG-WEB'}
@@ -2636,7 +2641,7 @@ Por favor, envíenme los datos para realizar la transferencia al alias CLICKAGRO
         if (formDigital) formDigital.classList.remove('active');
         if (orderFeedback) {
           orderFeedback.classList.add('active');
-          orderFeedbackText.innerHTML = `¡Gracias <strong>${nombre}</strong>! Tu pedido de la <strong>Edición Digital ($50.000)</strong> fue registrado con éxito en nuestro sistema (Ref: <strong>${data.pedido?.id || 'DIG-WEB'}</strong>).<br><br>Se enviará el archivo <code>Agenda agro 2027.pdf</code> a <strong>${email}</strong> una vez validado el comprobante al <strong>+54 11 2366-3993</strong>.<br><br><span style="font-size: 13px; color: #166534;">Alias de pago: <strong>CLICKAGRO</strong> (Titular: MARIAELINAPIRIZ)</span>`;
+          orderFeedbackText.innerHTML = `¡Gracias <strong>${nombre}</strong>! Tu pedido de la <strong>Edición Digital (${digitalPriceFmt})</strong> fue registrado con éxito en nuestro sistema (Ref: <strong>${data.pedido?.id || 'DIG-WEB'}</strong>).<br><br>Se enviará el archivo <code>Agenda agro 2027.pdf</code> a <strong>${email}</strong> una vez validado el comprobante al <strong>+54 11 2366-3993</strong>.<br><br><span style="font-size: 13px; color: #166534;">Alias de pago: <strong>CLICKAGRO</strong> (Titular: MARIAELINAPIRIZ)</span>`;
           if (btnReopenWsp) btnReopenWsp.href = wspUrl;
         }
 
@@ -2683,6 +2688,10 @@ Por favor, envíenme los datos para realizar la transferencia al alias CLICKAGRO
         submitBtn.innerHTML = '⏳ Procesando orden de despacho...';
       }
 
+      const currentPrices = typeof getProductPrices === 'function' ? getProductPrices() : { fisica: { precio: 150000 } };
+      const fisicaPrice = currentPrices.fisica.precio;
+      const fisicaPriceFmt = typeof formatPriceARS === 'function' ? formatPriceARS(fisicaPrice) : '$' + fisicaPrice.toLocaleString('es-AR');
+
       try {
         // Petición al backend en Vercel
         const response = await fetch('/api/pedidos', {
@@ -2703,7 +2712,7 @@ Por favor, envíenme los datos para realizar la transferencia al alias CLICKAGRO
             cp: cp,
             cuotas: cuotas,
             notas: notas,
-            monto: 150000
+            monto: fisicaPrice
           })
         });
 
@@ -2734,6 +2743,7 @@ Por favor, envíenme los datos para realizar la transferencia al alias CLICKAGRO
               cp: cp,
               cuotas: cuotas,
               notas: notas,
+              monto: fisicaPrice,
               estadoPago: 'Registrado',
               estadoDespacho: 'Pendiente',
               origen: 'web'
@@ -2743,7 +2753,7 @@ Por favor, envíenme los datos para realizar la transferencia al alias CLICKAGRO
           }
         }
 
-        const mensaje = `Hola Click Agro! Registré mi pedido de la *Agenda Agro 2027 (Edición Física Impresa)* por $150.000 con *Envío Gratuito a Domicilio*.
+        const mensaje = `Hola Click Agro! Registré mi pedido de la *Agenda Agro 2027 (Edición Física Impresa)* por ${fisicaPriceFmt} con *Envío Gratuito a Domicilio*.
 
 📦 *Datos para la Guía Postal:*
 • *ID Pedido:* ${data.pedido?.id || 'FIS-WEB'}
@@ -2764,7 +2774,7 @@ Por favor confírmenme el despacho y los datos de pago al alias CLICKAGRO. ¡Muc
         if (formFisica) formFisica.classList.remove('active');
         if (orderFeedback) {
           orderFeedback.classList.add('active');
-          orderFeedbackText.innerHTML = `¡Gracias <strong>${nombre}</strong>! Tu pedido de la <strong>Edición Física ($150.000)</strong> con <strong>Envío Gratis a Domicilio</strong> fue registrado con éxito (Ref: <strong>${data.pedido?.id || 'FIS-WEB'}</strong>).<br><br>Destino postal: <strong>${direccion}, ${ciudad}, ${provincia} (CP ${cp})</strong>.<br><br><span style="font-size: 13px; color: #166534;">Alias de pago: <strong>CLICKAGRO</strong> (Titular: MARIAELINAPIRIZ)</span>`;
+          orderFeedbackText.innerHTML = `¡Gracias <strong>${nombre}</strong>! Tu pedido de la <strong>Edición Física (${fisicaPriceFmt})</strong> con <strong>Envío Gratis a Domicilio</strong> fue registrado con éxito (Ref: <strong>${data.pedido?.id || 'FIS-WEB'}</strong>).<br><br>Destino postal: <strong>${direccion}, ${ciudad}, ${provincia} (CP ${cp})</strong>.<br><br><span style="font-size: 13px; color: #166534;">Alias de pago: <strong>CLICKAGRO</strong> (Titular: MARIAELINAPIRIZ)</span>`;
           if (btnReopenWsp) btnReopenWsp.href = wspUrl;
         }
 
@@ -2813,6 +2823,117 @@ Por favor confírmenme el despacho y los datos de pago al alias CLICKAGRO. ¡Muc
         lightbox.classList.remove('open');
       }
     }
+
+    // ── Sincronización Dinámica de Precios desde el Panel Admin ──
+    function applyProductPricesToLanding(pricesInput) {
+      if (typeof getProductPrices !== 'function') return;
+      const prices = pricesInput || getProductPrices();
+      const fmt = typeof formatPriceARS === 'function' ? formatPriceARS : (n => '$' + Math.round(n).toLocaleString('es-AR'));
+      const calcQuota = typeof getInstallmentAmount === 'function' ? getInstallmentAmount : ((p, c) => Math.round(p / Math.max(1, c)));
+
+      const dig = prices.digital;
+      const fis = prices.fisica;
+
+      const digNumStr = Math.round(dig.precio).toLocaleString('es-AR');
+      const fisNumStr = Math.round(fis.precio).toLocaleString('es-AR');
+      const digFmt = fmt(dig.precio);
+      const fisFmt = fmt(fis.precio);
+      const digQuotaFmt = fmt(calcQuota(dig.precio, dig.cuotasMax));
+      const fisQuotaFmt = fmt(calcQuota(fis.precio, fis.cuotasMax));
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      const setHtml = (id, html) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      };
+
+      const cardIconSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>';
+
+      // Hero & tarjetas principales
+      setText('hero-fisica-price', fisFmt);
+      setText('card-digital-price', digNumStr);
+      setText('card-fisica-price', fisNumStr);
+      if (dig.etiqueta) setText('card-digital-tag', dig.etiqueta);
+      if (fis.etiqueta) {
+        setText('card-fisica-badge', `¡${fis.etiqueta}!`);
+        setText('card-fisica-shipping-label', fis.etiqueta);
+      }
+
+      setHtml('card-digital-installments', dig.cuotasMax > 1
+        ? `${cardIconSvg} Posibilidad de pago en <strong>${dig.cuotasMax} cuotas</strong> de ${digQuotaFmt}`
+        : `${cardIconSvg} <strong>Pago único</strong> sin intereses`);
+
+      setHtml('card-fisica-installments', fis.cuotasMax > 1
+        ? `${cardIconSvg} Posibilidad de pago en <strong>${fis.cuotasMax} cuotas</strong> de ${fisQuotaFmt}`
+        : `${cardIconSvg} <strong>Pago único</strong> sin intereses`);
+
+      setText('btn-buy-digital-card', `Comprar Edición Digital (${digFmt})`);
+      setText('btn-buy-fisica-card', `Comprar Edición Física (${fisFmt})`);
+
+      // Modal de compra
+      setText('modal-tab-digital-price', digFmt);
+      setText('modal-tab-digital-installments', dig.cuotasMax > 1 ? `Hasta ${dig.cuotasMax} cuotas fijas` : 'Pago único');
+      setText('modal-tab-fisica-price', fisFmt);
+      setText('modal-tab-fisica-installments', fis.cuotasMax > 1 ? `Hasta ${fis.cuotasMax} cuotas fijas` : 'Pago único');
+
+      setHtml('modal-digital-summary',
+        `<strong>Edición Digital Editable:</strong> Valor <strong>${digFmt}</strong>${dig.cuotasMax > 1 ? ` (en hasta <strong>${dig.cuotasMax} cuotas</strong>)` : ''}. Transferencia bancaria al alias <code>CLICKAGRO</code> (Titular: MARIAELINAPIRIZ). Enviá tu comprobante al WhatsApp <strong>+54 11 2366-3993</strong> para recibir el archivo <code>Agenda agro 2027.pdf</code> a tu email.`
+      );
+      setHtml('modal-fisica-summary',
+        `<strong>Edición Física Impresa:</strong> Valor <strong>${fisFmt}</strong> con <strong>Envío Gratuito a Domicilio</strong>${fis.cuotasMax > 1 ? ` (en hasta <strong>${fis.cuotasMax} cuotas</strong>)` : ''}. Transferencia al alias <code>CLICKAGRO</code> (Titular: MARIAELINAPIRIZ). Ingresá los datos del destinatario para generar la guía postal y coordinar el despacho al <strong>+54 11 2366-3993</strong>.`
+      );
+
+      setText('btn-submit-digital-text', `Comprar Edición Digital (${digFmt}) por WhatsApp`);
+      setText('btn-submit-fisica-text', `Confirmar Pedido Físico (${fisFmt} - Envío Gratis) por WhatsApp`);
+
+      // Selectores de cuotas del modal
+      if (typeof buildProductCuotasOptions === 'function') {
+        const digSelect = document.getElementById('dig-cuotas');
+        if (digSelect) {
+          const prevDig = digSelect.selectedIndex;
+          const digOpts = buildProductCuotasOptions('digital', prices);
+          digSelect.innerHTML = digOpts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+          if (prevDig >= 0 && prevDig < digOpts.length) digSelect.selectedIndex = prevDig;
+        }
+        const fisSelect = document.getElementById('fis-cuotas');
+        if (fisSelect) {
+          const prevFis = fisSelect.selectedIndex;
+          const fisOpts = buildProductCuotasOptions('fisica', prices);
+          fisSelect.innerHTML = fisOpts.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+          if (prevFis >= 0 && prevFis < fisOpts.length) fisSelect.selectedIndex = prevFis;
+        }
+      }
+
+      // Preguntas Frecuentes (FAQ)
+      setText('faq-digital-price', digFmt);
+      setHtml('faq-digital-cuotas', dig.cuotasMax > 1 ? `Podés abonarlo en hasta <strong>${dig.cuotasMax} cuotas</strong>` : 'Se abona en un <strong>pago único</strong>');
+      setText('faq-fisica-price', fisFmt);
+      setHtml('faq-fisica-cuotas', fis.cuotasMax > 1 ? `posibilidad de pago en hasta <strong>${fis.cuotasMax} cuotas</strong>` : '<strong>pago único</strong>');
+
+      setText('faq2-digital-price', digFmt);
+      setHtml('faq2-digital-cuotas', dig.cuotasMax > 1 ? `se puede abonar en hasta <strong>${dig.cuotasMax} cuotas</strong>` : 'se abona en <strong>1 pago único</strong>');
+      setText('faq2-fisica-price', fisFmt);
+      setHtml('faq2-fisica-cuotas', fis.cuotasMax > 1 ? `en hasta <strong>${fis.cuotasMax} cuotas</strong>` : 'en <strong>1 pago único</strong>');
+    }
+
+    // Aplicar precios guardados inmediatamente y sincronizar con Supabase / API
+    applyProductPricesToLanding();
+    if (typeof fetchProductPrices === 'function') {
+      fetchProductPrices().then((res) => {
+        if (res && res.prices) applyProductPricesToLanding(res.prices);
+      });
+    }
+    window.addEventListener('clickagro-prices-updated', (e) => {
+      applyProductPricesToLanding(e.detail);
+    });
+    window.addEventListener('storage', (e) => {
+      if (!e.key || e.key === 'clickagro_product_prices_v1') {
+        applyProductPricesToLanding();
+      }
+    });
 
     // Escuchar Escape para cerrar el lightbox
     document.addEventListener('keydown', (e) => {

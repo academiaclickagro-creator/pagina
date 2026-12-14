@@ -1365,15 +1365,235 @@
       to { transform: translateX(0); opacity: 1; }
     }
 
+    /* ── SECCIÓN GESTIÓN DE PRECIOS DE PRODUCTOS ── */
+    .prices-section-header {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .prices-section-header h2 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .prices-section-header p {
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    .prices-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .price-sync-pill.local {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .price-editor-card {
+      background: #ffffff;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .price-editor-card:hover {
+      border-color: #86efac;
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-editor-card.featured {
+      border-top: 4px solid var(--color-primary);
+    }
+
+    .price-editor-card.digital {
+      border-top: 4px solid var(--color-accent-green);
+    }
+
+    .price-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .price-card-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-card-sub {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    .price-currency-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .price-currency-prefix {
+      position: absolute;
+      left: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--color-primary);
+      pointer-events: none;
+    }
+
+    .price-currency-input {
+      padding-left: 28px !important;
+      font-weight: 800;
+      font-size: 16px !important;
+      color: var(--color-primary-dark);
+    }
+
+    .price-preview-box {
+      background: #f8faf8;
+      border: 1px dashed #86efac;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: auto;
+    }
+
+    .price-preview-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #15803d;
+      margin-bottom: 6px;
+    }
+
+    .price-preview-amount {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      line-height: 1.1;
+    }
+
+    .price-preview-installments {
+      font-size: 13px;
+      font-weight: 600;
+      color: #166534;
+      margin-top: 6px;
+    }
+
+    .price-preview-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .prices-actions-bar {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prices-actions-note {
+      font-size: 12.5px;
+      color: var(--color-text-muted);
+      max-width: 580px;
+      line-height: 1.45;
+    }
+
+    .prices-actions-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prices-sql-hint {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: #92400e;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
       .admin-nav-bar { flex-direction: column; align-items: flex-start; }
       .header-user-section { width: 100%; justify-content: space-between; }
       .tabs-header-wrapper { flex-direction: column; align-items: flex-start; }
+      .nav-tabs-list { flex-wrap: wrap; }
       .tab-actions-right { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
       .filter-bar { flex-direction: column; align-items: stretch; }
       .search-input-wrap { width: 100%; }
       .form-row { grid-template-columns: 1fr; }
+      .prices-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1608,14 +1828,20 @@
               <span id="badge-tab-digital" class="tab-badge-counter">0</span>
             </button>
           </li>
+          <li>
+            <button id="btn-tab-precios" class="tab-button" onclick="switchDashboardTab('precios')">
+              💰 PRECIOS
+              <span id="badge-tab-precios" class="tab-badge-counter">2</span>
+            </button>
+          </li>
         </ul>
 
         <div class="tab-actions-right">
-          <button class="btn-tab-action" onclick="exportCurrentTabCSV()">
+          <button id="btn-export-csv" class="btn-tab-action" onclick="exportCurrentTabCSV()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             Exportar CSV / Excel
           </button>
-          <button class="btn-tab-action primary" onclick="openNewOrderModal()">
+          <button id="btn-manual-order" class="btn-tab-action primary" onclick="openNewOrderModal()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             Cargar Pedido Manual
           </button>
@@ -1623,7 +1849,7 @@
       </section>
 
       <!-- BARRA DE BÚSQUEDA Y FILTRO RÁPIDO -->
-      <section class="filter-bar">
+      <section id="orders-filter-bar" class="filter-bar">
         <div class="search-input-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input type="text" id="admin-search-input" class="search-input" placeholder="Buscar por nombre, email, teléfono, ciudad..." oninput="handleSearchChange()" />
@@ -1703,6 +1929,150 @@
             <h4>No se encontraron pedidos de Agenda Digital</h4>
             <p>Los formularios completados desde la web aparecerán aquí automáticamente.</p>
           </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- PESTAÑA 3: PRECIOS DE PRODUCTOS                -->
+      <!-- ============================================== -->
+      <div id="panel-tab-precios" class="tab-content-panel">
+        <div class="prices-section-header">
+          <div>
+            <h2>💰 Precios de Productos</h2>
+            <p>Establecé los precios oficiales y la financiación en cuotas. Los cambios se reflejan automáticamente en la tienda online y en los nuevos pedidos.</p>
+          </div>
+          <div class="prices-meta-badges">
+            <span id="prices-sync-status" class="price-sync-pill">✓ Precios activos</span>
+            <span id="prices-last-updated" style="font-size: 12px; color: var(--color-text-muted);"></span>
+          </div>
+        </div>
+
+        <form id="form-product-prices" onsubmit="handleSaveProductPrices(event)">
+          <div class="prices-grid">
+            <!-- Producto 1: Agenda Física -->
+            <div class="price-editor-card featured">
+              <div class="price-card-top">
+                <div>
+                  <div class="price-card-title">📦 Agenda Física Anillada</div>
+                  <div class="price-card-sub">Edición impresa con despacho a domicilio</div>
+                </div>
+                <span class="status-badge registrado" style="font-size: 11px;">Producto Físico</span>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="price-fisica-nombre">Nombre del Producto</label>
+                <input type="text" id="price-fisica-nombre" required maxlength="120" oninput="schedulePricesPreviewUpdate()" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="price-fisica-valor">Precio Pago Único (ARS) *</label>
+                  <div class="price-currency-wrap">
+                    <span class="price-currency-prefix">$</span>
+                    <input type="number" id="price-fisica-valor" class="price-currency-input" min="100" max="100000000" step="100" required oninput="schedulePricesPreviewUpdate()" />
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="price-fisica-cuotas">Financiación Máxima</label>
+                  <select id="price-fisica-cuotas" onchange="updatePricesLivePreview()">
+                    <option value="1">Solo 1 pago único</option>
+                    <option value="2">Hasta 2 cuotas</option>
+                    <option value="3">Hasta 3 cuotas</option>
+                    <option value="4">Hasta 4 cuotas</option>
+                    <option value="6">Hasta 6 cuotas</option>
+                    <option value="9">Hasta 9 cuotas</option>
+                    <option value="12">Hasta 12 cuotas</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="price-fisica-etiqueta">Beneficio / Etiqueta Destacada</label>
+                <input type="text" id="price-fisica-etiqueta" maxlength="80" placeholder="Ej: Envío Gratuito a Domicilio" oninput="schedulePricesPreviewUpdate()" />
+              </div>
+
+              <div class="price-preview-box">
+                <div class="price-preview-label">Vista Previa en Tienda</div>
+                <div id="preview-fisica-precio" class="price-preview-amount">$150.000</div>
+                <div id="preview-fisica-cuotas" class="price-preview-installments">Posibilidad de pago en 3 cuotas de $50.000</div>
+                <span id="preview-fisica-etiqueta" class="price-preview-tag">Envío Gratuito a Domicilio</span>
+              </div>
+            </div>
+
+            <!-- Producto 2: Agenda Digital -->
+            <div class="price-editor-card digital">
+              <div class="price-card-top">
+                <div>
+                  <div class="price-card-title">📱 Agenda Digital Editable (PDF)</div>
+                  <div class="price-card-sub">Archivo interactivo para tablet con entrega inmediata</div>
+                </div>
+                <span class="status-badge confirmado" style="font-size: 11px;">Producto Digital</span>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="price-digital-nombre">Nombre del Producto</label>
+                <input type="text" id="price-digital-nombre" required maxlength="120" oninput="schedulePricesPreviewUpdate()" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="price-digital-valor">Precio Pago Único (ARS) *</label>
+                  <div class="price-currency-wrap">
+                    <span class="price-currency-prefix">$</span>
+                    <input type="number" id="price-digital-valor" class="price-currency-input" min="100" max="100000000" step="100" required oninput="schedulePricesPreviewUpdate()" />
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="price-digital-cuotas">Financiación Máxima</label>
+                  <select id="price-digital-cuotas" onchange="updatePricesLivePreview()">
+                    <option value="1">Solo 1 pago único</option>
+                    <option value="2">Hasta 2 cuotas</option>
+                    <option value="3">Hasta 3 cuotas</option>
+                    <option value="4">Hasta 4 cuotas</option>
+                    <option value="6">Hasta 6 cuotas</option>
+                    <option value="9">Hasta 9 cuotas</option>
+                    <option value="12">Hasta 12 cuotas</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="price-digital-etiqueta">Beneficio / Etiqueta Destacada</label>
+                <input type="text" id="price-digital-etiqueta" maxlength="80" placeholder="Ej: Entrega Inmediata · PDF" oninput="schedulePricesPreviewUpdate()" />
+              </div>
+
+              <div class="price-preview-box">
+                <div class="price-preview-label">Vista Previa en Tienda</div>
+                <div id="preview-digital-precio" class="price-preview-amount">$50.000</div>
+                <div id="preview-digital-cuotas" class="price-preview-installments">Posibilidad de pago en 2 cuotas de $25.000</div>
+                <span id="preview-digital-etiqueta" class="price-preview-tag">Entrega Inmediata · PDF</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prices-actions-bar">
+            <div class="prices-actions-note">
+              <strong>Nota contable:</strong> Actualizar los precios impacta en la tienda online, en los formularios de compra y en los pedidos nuevos. Los pedidos históricos ya registrados conservan su monto original.
+            </div>
+            <div class="prices-actions-buttons">
+              <a class="btn-tab-action" href="agenda-agro-2027.html#comprar" target="_blank" style="text-decoration: none;">
+                Ver Tienda ↗
+              </a>
+              <button type="button" class="btn-tab-action" onclick="handleResetProductPrices()">
+                ↺ Restablecer Originales
+              </button>
+              <button type="submit" id="btn-save-prices" class="btn-tab-action primary">
+                💾 Guardar y Publicar Precios
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div id="prices-sql-hint" class="prices-sql-hint">
+          <div>
+            <strong>Sincronización en la nube pendiente:</strong> Los precios ya se guardaron en este navegador y en la API activa. Para sincronizarlos de forma permanente en Supabase Cloud entre todos los dispositivos, ejecutá el bloque <code>productos_precios</code> de <code>supabase-schema.sql</code> en el SQL Editor de Supabase.
+          </div>
+          <button type="button" class="btn-tab-action" onclick="copyPricesTableSql()">📋 Copiar SQL</button>
         </div>
       </div>
 
@@ -1951,6 +2321,9 @@
     let currentTab = 'fisica';
     let searchQuery = '';
     let filterPayment = 'todos';
+    let searchDebounceTimer = null;
+    let pricesPreviewTimer = null;
+    let lastPricesSyncSource = 'local';
 
     // Inicialización al cargar la página
     document.addEventListener('DOMContentLoaded', () => {
@@ -1962,6 +2335,17 @@
 
       // Sincronizar pedidos con la API Serverless de Vercel (/api/pedidos)
       syncOrdersFromApi();
+
+      // Sincronizar precios de productos desde Supabase / API
+      if (typeof fetchProductPrices === 'function') {
+        fetchProductPrices().then((res) => {
+          if (res && res.source) lastPricesSyncSource = res.source;
+          if (currentUser) {
+            renderPricesSection();
+            updateManualOrderTypeLabels();
+          }
+        });
+      }
 
       // Sincronizar con Supabase Cloud y activar Realtime
       if (typeof fetchOrdersFromSupabase === 'function') {
@@ -2117,10 +2501,12 @@
 
       showScreen('screen-dashboard');
 
-      // Si la URL contiene #digital, abrir directamente la pestaña de Agenda Digital
+      // Si la URL contiene #digital o #precios, abrir directamente esa pestaña
       const hash = (window.location.hash || '').toLowerCase();
       if (hash.includes('digital')) {
         switchDashboardTab('digital');
+      } else if (hash.includes('precio')) {
+        switchDashboardTab('precios');
       } else {
         renderDashboard();
       }
@@ -2215,23 +2601,33 @@
     // ── CAMBIO DE PESTAÑAS ──
     function switchDashboardTab(tab) {
       currentTab = tab;
-      
+
       const btnFisica = document.getElementById('btn-tab-fisica');
       const btnDigital = document.getElementById('btn-tab-digital');
+      const btnPrecios = document.getElementById('btn-tab-precios');
       const panelFisica = document.getElementById('panel-tab-fisica');
       const panelDigital = document.getElementById('panel-tab-digital');
+      const panelPrecios = document.getElementById('panel-tab-precios');
+      const filterBar = document.getElementById('orders-filter-bar');
+      const exportBtn = document.getElementById('btn-export-csv');
+
+      [btnFisica, btnDigital, btnPrecios].forEach(b => b && b.classList.remove('active'));
+      [panelFisica, panelDigital, panelPrecios].forEach(p => p && p.classList.remove('active'));
 
       if (tab === 'fisica') {
-        btnFisica.classList.add('active');
-        btnDigital.classList.remove('active');
-        panelFisica.classList.add('active');
-        panelDigital.classList.remove('active');
-      } else {
-        btnDigital.classList.add('active');
-        btnFisica.classList.remove('active');
-        panelDigital.classList.add('active');
-        panelFisica.classList.remove('active');
+        if (btnFisica) btnFisica.classList.add('active');
+        if (panelFisica) panelFisica.classList.add('active');
+      } else if (tab === 'digital') {
+        if (btnDigital) btnDigital.classList.add('active');
+        if (panelDigital) panelDigital.classList.add('active');
+      } else if (tab === 'precios') {
+        if (btnPrecios) btnPrecios.classList.add('active');
+        if (panelPrecios) panelPrecios.classList.add('active');
       }
+
+      const isOrdersTab = tab === 'fisica' || tab === 'digital';
+      if (filterBar) filterBar.style.display = isOrdersTab ? 'flex' : 'none';
+      if (exportBtn) exportBtn.style.display = isOrdersTab ? 'inline-flex' : 'none';
 
       renderDashboard();
     }
@@ -2241,6 +2637,8 @@
       renderMetrics();
       renderPhysicalTable();
       renderDigitalTable();
+      renderPricesSection();
+      updateManualOrderTypeLabels();
     }
 
     function renderMetrics() {
@@ -2757,11 +3155,236 @@
       }
     }
 
+    // ── GESTIÓN DE PRECIOS DE PRODUCTOS ──
+    function renderPricesSection() {
+      if (typeof getProductPrices !== 'function') return;
+      const prices = getProductPrices();
+
+      const fisNombre = document.getElementById('price-fisica-nombre');
+      const fisValor = document.getElementById('price-fisica-valor');
+      const fisCuotas = document.getElementById('price-fisica-cuotas');
+      const fisEtiqueta = document.getElementById('price-fisica-etiqueta');
+
+      const digNombre = document.getElementById('price-digital-nombre');
+      const digValor = document.getElementById('price-digital-valor');
+      const digCuotas = document.getElementById('price-digital-cuotas');
+      const digEtiqueta = document.getElementById('price-digital-etiqueta');
+
+      if (fisNombre && document.activeElement !== fisNombre) fisNombre.value = prices.fisica.nombre;
+      if (fisValor && document.activeElement !== fisValor) fisValor.value = prices.fisica.precio;
+      if (fisCuotas && document.activeElement !== fisCuotas) fisCuotas.value = String(prices.fisica.cuotasMax);
+      if (fisEtiqueta && document.activeElement !== fisEtiqueta) fisEtiqueta.value = prices.fisica.etiqueta || '';
+
+      if (digNombre && document.activeElement !== digNombre) digNombre.value = prices.digital.nombre;
+      if (digValor && document.activeElement !== digValor) digValor.value = prices.digital.precio;
+      if (digCuotas && document.activeElement !== digCuotas) digCuotas.value = String(prices.digital.cuotasMax);
+      if (digEtiqueta && document.activeElement !== digEtiqueta) digEtiqueta.value = prices.digital.etiqueta || '';
+
+      const syncEl = document.getElementById('prices-sync-status');
+      const sqlHintEl = document.getElementById('prices-sql-hint');
+      if (syncEl) {
+        if (lastPricesSyncSource === 'supabase') {
+          syncEl.className = 'price-sync-pill';
+          syncEl.textContent = '✓ Sincronizado con Supabase Cloud';
+          if (sqlHintEl) sqlHintEl.style.display = 'none';
+        } else {
+          syncEl.className = 'price-sync-pill local';
+          syncEl.textContent = '⚡ Activo en Tienda (Local / API)';
+        }
+      }
+
+      const lastUpdEl = document.getElementById('prices-last-updated');
+      if (lastUpdEl) {
+        const latestIso = prices.fisica.updatedAt || prices.digital.updatedAt;
+        const latestBy = prices.fisica.updatedBy || prices.digital.updatedBy || '';
+        if (latestIso) {
+          const dt = new Date(latestIso);
+          const formatted = isNaN(dt.getTime()) ? latestIso : dt.toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+          lastUpdEl.textContent = `Última actualización: ${formatted}${latestBy ? ` (${latestBy})` : ''}`;
+        } else {
+          lastUpdEl.textContent = 'Precios base iniciales';
+        }
+      }
+
+      updatePricesLivePreview();
+    }
+
+    function schedulePricesPreviewUpdate() {
+      if (pricesPreviewTimer) clearTimeout(pricesPreviewTimer);
+      pricesPreviewTimer = setTimeout(() => {
+        updatePricesLivePreview();
+      }, 120);
+    }
+
+    function updatePricesLivePreview() {
+      const fisVal = Number(document.getElementById('price-fisica-valor')?.value) || 0;
+      const fisCuotas = parseInt(document.getElementById('price-fisica-cuotas')?.value, 10) || 1;
+      const fisTag = (document.getElementById('price-fisica-etiqueta')?.value || '').trim();
+
+      const digVal = Number(document.getElementById('price-digital-valor')?.value) || 0;
+      const digCuotas = parseInt(document.getElementById('price-digital-cuotas')?.value, 10) || 1;
+      const digTag = (document.getElementById('price-digital-etiqueta')?.value || '').trim();
+
+      const fmt = typeof formatPriceARS === 'function' ? formatPriceARS : (n => '$' + Math.round(n).toLocaleString('es-AR'));
+      const calcQuota = typeof getInstallmentAmount === 'function' ? getInstallmentAmount : ((p, c) => Math.round(p / Math.max(1, c)));
+
+      const prevFisPrecio = document.getElementById('preview-fisica-precio');
+      const prevFisCuotas = document.getElementById('preview-fisica-cuotas');
+      const prevFisTag = document.getElementById('preview-fisica-etiqueta');
+
+      if (prevFisPrecio) prevFisPrecio.textContent = fmt(fisVal);
+      if (prevFisCuotas) {
+        prevFisCuotas.textContent = fisCuotas > 1
+          ? `Posibilidad de pago en ${fisCuotas} cuotas de ${fmt(calcQuota(fisVal, fisCuotas))}`
+          : 'Pago único sin cuotas';
+      }
+      if (prevFisTag) {
+        prevFisTag.textContent = fisTag || 'Edición Física';
+        prevFisTag.style.display = fisTag ? 'inline-block' : 'none';
+      }
+
+      const prevDigPrecio = document.getElementById('preview-digital-precio');
+      const prevDigCuotas = document.getElementById('preview-digital-cuotas');
+      const prevDigTag = document.getElementById('preview-digital-etiqueta');
+
+      if (prevDigPrecio) prevDigPrecio.textContent = fmt(digVal);
+      if (prevDigCuotas) {
+        prevDigCuotas.textContent = digCuotas > 1
+          ? `Posibilidad de pago en ${digCuotas} cuotas de ${fmt(calcQuota(digVal, digCuotas))}`
+          : 'Pago único sin cuotas';
+      }
+      if (prevDigTag) {
+        prevDigTag.textContent = digTag || 'Edición Digital';
+        prevDigTag.style.display = digTag ? 'inline-block' : 'none';
+      }
+    }
+
+    async function handleSaveProductPrices(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save-prices');
+      const origHtml = btn ? btn.innerHTML : '';
+
+      const fisicaPrecio = Number(document.getElementById('price-fisica-valor')?.value);
+      const digitalPrecio = Number(document.getElementById('price-digital-valor')?.value);
+      const fisicaCuotas = parseInt(document.getElementById('price-fisica-cuotas')?.value, 10);
+      const digitalCuotas = parseInt(document.getElementById('price-digital-cuotas')?.value, 10);
+      const fisicaNombre = (document.getElementById('price-fisica-nombre')?.value || '').trim();
+      const digitalNombre = (document.getElementById('price-digital-nombre')?.value || '').trim();
+      const fisicaEtiqueta = (document.getElementById('price-fisica-etiqueta')?.value || '').trim();
+      const digitalEtiqueta = (document.getElementById('price-digital-etiqueta')?.value || '').trim();
+
+      if (!Number.isFinite(fisicaPrecio) || fisicaPrecio <= 0 || !Number.isFinite(digitalPrecio) || digitalPrecio <= 0) {
+        showToast('Ingresá precios numéricos válidos mayores a $0 para ambos productos.', 'error');
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '⏳ Guardando precios...';
+      }
+
+      try {
+        const result = await saveProductPrices({
+          fisica: {
+            nombre: fisicaNombre,
+            precio: fisicaPrecio,
+            cuotasMax: fisicaCuotas,
+            etiqueta: fisicaEtiqueta,
+            activo: true
+          },
+          digital: {
+            nombre: digitalNombre,
+            precio: digitalPrecio,
+            cuotasMax: digitalCuotas,
+            etiqueta: digitalEtiqueta,
+            activo: true
+          }
+        }, currentUser?.email || 'admin');
+
+        if (!result || !result.success) {
+          showToast(result?.error || 'No se pudieron guardar los precios.', 'error');
+          return;
+        }
+
+        lastPricesSyncSource = result.syncedToSupabase ? 'supabase' : 'local';
+        const sqlHintEl = document.getElementById('prices-sql-hint');
+        if (sqlHintEl) {
+          sqlHintEl.style.display = result.syncedToSupabase ? 'none' : 'flex';
+        }
+
+        renderPricesSection();
+        updateManualOrderTypeLabels();
+        showToast(result.syncedToSupabase ? '✔ Precios publicados y sincronizados en Supabase Cloud.' : '✔ Precios guardados y aplicados en la tienda.', 'success');
+      } catch (err) {
+        console.error('Error guardando precios:', err);
+        showToast('Error inesperado al guardar precios.', 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    async function handleResetProductPrices() {
+      if (!confirm('¿Restablecer los precios originales?\n• Agenda Física: $150.000 (hasta 3 cuotas)\n• Agenda Digital: $50.000 (hasta 2 cuotas)')) {
+        return;
+      }
+      try {
+        const res = await resetProductPrices(currentUser?.email || 'admin');
+        if (res && res.success) {
+          lastPricesSyncSource = res.syncedToSupabase ? 'supabase' : 'local';
+          renderPricesSection();
+          updateManualOrderTypeLabels();
+          showToast('Precios restablecidos a los valores originales.', 'success');
+        }
+      } catch (err) {
+        console.error('Error restableciendo precios:', err);
+        showToast('No se pudieron restablecer los precios.', 'error');
+      }
+    }
+
+    function copyPricesTableSql() {
+      const sql = `CREATE TABLE IF NOT EXISTS public.productos_precios (
+    id TEXT PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    precio NUMERIC NOT NULL CHECK (precio > 0),
+    cuotas_max INTEGER NOT NULL DEFAULT 1 CHECK (cuotas_max >= 1 AND cuotas_max <= 24),
+    etiqueta TEXT DEFAULT '',
+    activo BOOLEAN NOT NULL DEFAULT TRUE,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
+    updated_by TEXT DEFAULT ''
+);
+ALTER TABLE public.productos_precios ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Permitir lectura pública de precios" ON public.productos_precios;
+CREATE POLICY "Permitir lectura pública de precios" ON public.productos_precios FOR SELECT TO anon, authenticated USING (true);
+DROP POLICY IF EXISTS "Permitir inserción de precios desde admin" ON public.productos_precios;
+CREATE POLICY "Permitir inserción de precios desde admin" ON public.productos_precios FOR INSERT TO anon, authenticated WITH CHECK (true);
+DROP POLICY IF EXISTS "Permitir actualización de precios desde admin" ON public.productos_precios;
+CREATE POLICY "Permitir actualización de precios desde admin" ON public.productos_precios FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true);`;
+      copyToClipboard(sql, 'SQL de productos_precios copiado al portapapeles.');
+    }
+
+    function updateManualOrderTypeLabels() {
+      if (typeof getProductPrices !== 'function') return;
+      const prices = getProductPrices();
+      const fmt = typeof formatPriceARS === 'function' ? formatPriceARS : (n => '$' + Math.round(n).toLocaleString('es-AR'));
+      const tipoSelect = document.getElementById('man-tipo');
+      if (!tipoSelect) return;
+      const optFisica = tipoSelect.querySelector('option[value="fisica"]');
+      const optDigital = tipoSelect.querySelector('option[value="digital"]');
+      if (optFisica) optFisica.textContent = `Agenda Física (${fmt(prices.fisica.precio)} - Con Envío)`;
+      if (optDigital) optDigital.textContent = `Agenda Digital (${fmt(prices.digital.precio)} - Archivo PDF)`;
+    }
+
     // ── BÚSQUEDA Y FILTROS ──
     function handleSearchChange() {
-      searchQuery = document.getElementById('admin-search-input').value.trim();
-      if (currentTab === 'fisica') renderPhysicalTable();
-      else renderDigitalTable();
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        searchQuery = document.getElementById('admin-search-input').value.trim();
+        if (currentTab === 'fisica') renderPhysicalTable();
+        else if (currentTab === 'digital') renderDigitalTable();
+      }, 150);
     }
 
     function handlePaymentFilterChange() {
@@ -2795,6 +3418,7 @@
     }
 
     function openNewOrderModal() {
+      updateManualOrderTypeLabels();
       document.getElementById('man-tipo').value = currentTab === 'digital' ? 'digital' : 'fisica';
       toggleManualOrderFields();
       openModal('modal-new-order');
@@ -2805,22 +3429,10 @@
       const fisicaFields = document.getElementById('man-fields-fisica');
       const cuotasSelect = document.getElementById('man-cuotas');
 
-      if (tipo === 'fisica') {
-        fisicaFields.style.display = 'block';
-        if (cuotasSelect) {
-          cuotasSelect.innerHTML = `
-            <option value="1 pago de $150.000">1 pago de $150.000 (Envío 100% Gratis)</option>
-            <option value="3 cuotas de $50.000">3 cuotas de $50.000 (Envío 100% Gratis)</option>
-          `;
-        }
-      } else {
-        fisicaFields.style.display = 'none';
-        if (cuotasSelect) {
-          cuotasSelect.innerHTML = `
-            <option value="1 pago de $50.000">1 pago de $50.000 (Transferencia / Débito)</option>
-            <option value="2 cuotas de $25.000">2 cuotas de $25.000</option>
-          `;
-        }
+      fisicaFields.style.display = tipo === 'fisica' ? 'block' : 'none';
+      if (cuotasSelect && typeof buildProductCuotasOptions === 'function') {
+        const opts = buildProductCuotasOptions(tipo);
+        cuotasSelect.innerHTML = opts.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
       }
     }
 
@@ -2832,16 +3444,19 @@
       const email = document.getElementById('man-email').value.trim();
       const estadoPago = document.getElementById('man-estado-pago').value;
       const cuotas = document.getElementById('man-cuotas').value;
+      const prices = typeof getProductPrices === 'function' ? getProductPrices() : { fisica: { precio: 150000 }, digital: { precio: 50000 } };
 
       if (tipo === 'fisica') {
-        const info = typeof parseCuotasInfo === 'function' ? parseCuotasInfo({ cuotas, tipo: 'fisica', monto: 150000 }) : null;
-        const cuotasFinal = (info && info.textoFormateado) ? info.textoFormateado : (cuotas || '1 pago de $150.000');
+        const montoActual = prices.fisica.precio;
+        const info = typeof parseCuotasInfo === 'function' ? parseCuotasInfo({ cuotas, tipo: 'fisica', monto: montoActual }) : null;
+        const cuotasFinal = (info && info.textoFormateado) ? info.textoFormateado : (cuotas || `1 pago de ${formatPriceARS(montoActual)}`);
         addPhysicalOrder({
           nombre,
           tel,
           email,
           estadoPago,
           cuotas: cuotasFinal,
+          monto: montoActual,
           dni: document.getElementById('man-dni').value.trim(),
           direccion: document.getElementById('man-direccion').value.trim(),
           ciudad: document.getElementById('man-ciudad').value.trim(),
@@ -2851,14 +3466,16 @@
           origen: 'manual_admin'
         });
       } else {
-        const info = typeof parseCuotasInfo === 'function' ? parseCuotasInfo({ cuotas, tipo: 'digital', monto: 50000 }) : null;
-        const cuotasFinal = (info && info.textoFormateado) ? info.textoFormateado : (cuotas || '1 pago de $50.000');
+        const montoActual = prices.digital.precio;
+        const info = typeof parseCuotasInfo === 'function' ? parseCuotasInfo({ cuotas, tipo: 'digital', monto: montoActual }) : null;
+        const cuotasFinal = (info && info.textoFormateado) ? info.textoFormateado : (cuotas || `1 pago de ${formatPriceARS(montoActual)}`);
         addDigitalOrder({
           nombre,
           tel,
           email,
           estadoPago,
           cuotas: cuotasFinal,
+          monto: montoActual,
           origen: 'manual_admin'
         });
       }
@@ -2973,6 +3590,12 @@
     function setupStorageListener() {
       window.addEventListener('clickagro-orders-updated', () => {
         if (currentUser) renderDashboard();
+      });
+      window.addEventListener('clickagro-prices-updated', () => {
+        if (currentUser) {
+          renderPricesSection();
+          updateManualOrderTypeLabels();
+        }
       });
       window.addEventListener('storage', () => {
         if (currentUser) renderDashboard();

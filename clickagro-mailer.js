@@ -12,6 +12,11 @@ const ClickAgroMailer = {
     const pdfUrl = config.pdfUrl || 'https://academiaclickagro.com.ar/agenda/Agenda%20agro%202027.pdf';
     const pdfName = config.pdfFileName || 'Agenda agro 2027.pdf';
 
+    const digitalFallbackPrice = (typeof getProductPrices === 'function' && typeof formatPriceARS === 'function')
+      ? formatPriceARS(getProductPrices().digital.precio)
+      : '$50.000';
+    const modalidadTexto = order.cuotas || `Edición Digital ${digitalFallbackPrice}`;
+
     const subject = `🌾 Tu Agenda Agro 2027 Digital ya está lista · Click Agro`;
     const messageBodyText = `¡Hola ${buyerName}!
 
@@ -31,7 +36,7 @@ ${pdfUrl}
 📋 Datos de tu Pedido:
 • Código de Pedido: ${order.id}
 • Fecha: ${order.fecha}
-• Modalidad: ${order.cuotas || 'Edición Digital $50.000'}
+• Modalidad: ${modalidadTexto}
 
 Por cualquier consulta técnica o duda con tu agenda, estamos a tu disposición por WhatsApp al +54 11 2366-3993.
 

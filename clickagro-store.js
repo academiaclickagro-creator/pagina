@@ -6,6 +6,31 @@
 const CLICKAGRO_STORAGE_KEY_FISICA = 'clickagro_orders_fisica_v1';
 const CLICKAGRO_STORAGE_KEY_DIGITAL = 'clickagro_orders_digital_v1';
 const CLICKAGRO_CONFIG_KEY = 'clickagro_admin_config_v1';
+const CLICKAGRO_PRICES_KEY = 'clickagro_product_prices_v1';
+
+// Precios por defecto de los productos oficiales Click Agro
+const DEFAULT_PRODUCT_PRICES = {
+  fisica: {
+    id: 'fisica',
+    nombre: 'Agenda Agro 2027 – Edición Física Anillada',
+    precio: 150000,
+    cuotasMax: 3,
+    etiqueta: 'Envío Gratuito a Domicilio',
+    activo: true,
+    updatedAt: null,
+    updatedBy: 'sistema'
+  },
+  digital: {
+    id: 'digital',
+    nombre: 'Agenda Agro 2027 – Edición Digital Editable (PDF)',
+    precio: 50000,
+    cuotasMax: 2,
+    etiqueta: 'Entrega Inmediata · PDF',
+    activo: true,
+    updatedAt: null,
+    updatedBy: 'sistema'
+  }
+};
 
 // Cuentas de Administrador Autorizadas
 const AUTHORIZED_ADMIN_EMAILS = [
@@ -65,6 +90,240 @@ function saveClickAgroConfig(cfg) {
     console.error('Error guardando configuración:', e);
     return false;
   }
+}
+
+// ==========================================
+// GESTIÓN DE PRECIOS DE PRODUCTOS (Cloud + Local)
+// ==========================================
+function formatPriceARS(amount) {
+  const num = Number(amount);
+  const safe = Number.isFinite(num) && num >= 0 ? Math.round(num) : 0;
+  return '$' + safe.toLocaleString('es-AR');
+}
+
+function getInstallmentAmount(precio, cuotas) {
+  const p = Number(precio) || 0;
+  const c = parseInt(cuotas, 10) || 1;
+  if (c <= 1) return Math.round(p);
+  return Math.round(p / c);
+}
+
+function normalizeSingleProductPrice(key, raw) {
+  const base = DEFAULT_PRODUCT_PRICES[key] || DEFAULT_PRODUCT_PRICES.digital;
+  if (!raw || typeof raw !== 'object') return { ...base };
+  const precioNum = Number(raw.precio);
+  const cuotasNum = parseInt(raw.cuotasMax ?? raw.cuotas_max, 10);
+  return {
+    id: key,
+    nombre: typeof raw.nombre === 'string' && raw.nombre.trim() ? raw.nombre.trim() : base.nombre,
+    precio: Number.isFinite(precioNum) && precioNum > 0 ? Math.round(precioNum) : base.precio,
+    cuotasMax: Number.isInteger(cuotasNum) && cuotasNum >= 1 && cuotasNum <= 24 ? cuotasNum : base.cuotasMax,
+    etiqueta: typeof raw.etiqueta === 'string' ? raw.etiqueta.trim() : base.etiqueta,
+    activo: raw.activo !== undefined ? Boolean(raw.activo) : true,
+    updatedAt: raw.updatedAt || raw.updated_at || null,
+    updatedBy: raw.updatedBy || raw.updated_by || base.updatedBy
+  };
+}
+
+function normalizeProductPrices(raw) {
+  return {
+    fisica: normalizeSingleProductPrice('fisica', raw?.fisica),
+    digital: normalizeSingleProductPrice('digital', raw?.digital)
+  };
+}
+
+function getProductPrices() {
+  try {
+    const raw = localStorage.getItem(CLICKAGRO_PRICES_KEY);
+    if (raw) {
+      return normalizeProductPrices(JSON.parse(raw));
+    }
+  } catch (e) {
+    console.warn('Error leyendo precios guardados:', e);
+  }
+  return normalizeProductPrices(DEFAULT_PRODUCT_PRICES);
+}
+
+function saveProductPricesLocal(prices) {
+  try {
+    const normalized = normalizeProductPrices(prices);
+    localStorage.setItem(CLICKAGRO_PRICES_KEY, JSON.stringify(normalized));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('clickagro-prices-updated', { detail: normalized }));
+    }
+    return normalized;
+  } catch (e) {
+    console.error('Error guardando precios localmente:', e);
+    return normalizeProductPrices(prices);
+  }
+}
+
+function buildProductCuotasOptions(type, pricesObj = null) {
+  const prices = pricesObj ? normalizeProductPrices(pricesObj) : getProductPrices();
+  const prod = type === 'fisica' ? prices.fisica : prices.digital;
+  const precioFmt = formatPriceARS(prod.precio);
+  const suffix = type === 'fisica' ? ' (Envío 100% Gratis)' : ' (Transferencia / Débito)';
+  const options = [
+    {
+      value: `1 pago de ${precioFmt}`,
+      label: `1 pago de ${precioFmt}${suffix}`
+    }
+  ];
+
+  if (prod.cuotasMax > 1) {
+    const valorCuota = getInstallmentAmount(prod.precio, prod.cuotasMax);
+    const cuotaFmt = formatPriceARS(valorCuota);
+    options.push({
+      value: `${prod.cuotasMax} cuotas de ${cuotaFmt}`,
+      label: `${prod.cuotasMax} cuotas de ${cuotaFmt}${type === 'fisica' ? ' (Envío 100% Gratis)' : ''}`
+    });
+  }
+
+  return options;
+}
+
+async function fetchProductPrices() {
+  const columns = 'id,nombre,precio,cuotas_max,etiqueta,activo,updated_at,updated_by';
+  try {
+    // 1. Intentar leer directo desde Supabase Cloud
+    const rows = await sendSupabaseRest(`productos_precios?select=${columns}`, 'GET');
+    if (Array.isArray(rows) && rows.length > 0) {
+      const current = getProductPrices();
+      rows.forEach(row => {
+        if (row.id === 'fisica') current.fisica = normalizeSingleProductPrice('fisica', row);
+        if (row.id === 'digital') current.digital = normalizeSingleProductPrice('digital', row);
+      });
+      return { prices: saveProductPricesLocal(current), source: 'supabase' };
+    }
+  } catch (err) {
+    console.warn('Error consultando precios en Supabase:', err);
+  }
+
+  // 2. Fallback al endpoint serverless /api/precios
+  try {
+    const resp = await fetch('/api/precios');
+    if (resp.ok) {
+      const json = await resp.json().catch(() => null);
+      if (json && json.success && json.data) {
+        return { prices: saveProductPricesLocal(json.data), source: json.source || 'api' };
+      }
+    }
+  } catch (err) {
+    console.warn('Error consultando /api/precios:', err);
+  }
+
+  return { prices: getProductPrices(), source: 'local' };
+}
+
+async function saveProductPrices(pricesInput, adminEmail = 'admin') {
+  const fisicaPrecio = Number(pricesInput?.fisica?.precio);
+  const digitalPrecio = Number(pricesInput?.digital?.precio);
+  const fisicaCuotas = parseInt(pricesInput?.fisica?.cuotasMax, 10);
+  const digitalCuotas = parseInt(pricesInput?.digital?.cuotasMax, 10);
+
+  if (!Number.isFinite(fisicaPrecio) || fisicaPrecio <= 0) {
+    return { success: false, error: 'El precio de la Agenda Física debe ser un número mayor a 0.' };
+  }
+  if (!Number.isFinite(digitalPrecio) || digitalPrecio <= 0) {
+    return { success: false, error: 'El precio de la Agenda Digital debe ser un número mayor a 0.' };
+  }
+  if (!Number.isInteger(fisicaCuotas) || fisicaCuotas < 1 || fisicaCuotas > 24) {
+    return { success: false, error: 'Las cuotas de la Agenda Física deben estar entre 1 y 24.' };
+  }
+  if (!Number.isInteger(digitalCuotas) || digitalCuotas < 1 || digitalCuotas > 24) {
+    return { success: false, error: 'Las cuotas de la Agenda Digital deben estar entre 1 y 24.' };
+  }
+
+  const nowIso = new Date().toISOString();
+  const normalized = normalizeProductPrices({
+    fisica: { ...pricesInput.fisica, precio: Math.round(fisicaPrecio), cuotasMax: fisicaCuotas, updatedAt: nowIso, updatedBy: adminEmail },
+    digital: { ...pricesInput.digital, precio: Math.round(digitalPrecio), cuotasMax: digitalCuotas, updatedAt: nowIso, updatedBy: adminEmail }
+  });
+
+  // Guardar inmediatamente en LocalStorage y notificar UI
+  saveProductPricesLocal(normalized);
+
+  let syncedToSupabase = false;
+  let syncedToApi = false;
+
+  // Sincronizar con Supabase Cloud
+  const dbRows = [
+    {
+      id: 'fisica',
+      nombre: normalized.fisica.nombre,
+      precio: normalized.fisica.precio,
+      cuotas_max: normalized.fisica.cuotasMax,
+      etiqueta: normalized.fisica.etiqueta,
+      activo: normalized.fisica.activo,
+      updated_at: nowIso,
+      updated_by: adminEmail
+    },
+    {
+      id: 'digital',
+      nombre: normalized.digital.nombre,
+      precio: normalized.digital.precio,
+      cuotas_max: normalized.digital.cuotasMax,
+      etiqueta: normalized.digital.etiqueta,
+      activo: normalized.digital.activo,
+      updated_at: nowIso,
+      updated_by: adminEmail
+    }
+  ];
+
+  try {
+    const client = initSupabase();
+    if (client) {
+      const { error } = await client.from('productos_precios').upsert(dbRows, { onConflict: 'id' });
+      if (!error) {
+        syncedToSupabase = true;
+      }
+    }
+    if (!syncedToSupabase) {
+      const restRes = await sendSupabaseRest('productos_precios?on_conflict=id', 'POST', dbRows);
+      if (restRes) syncedToSupabase = true;
+    }
+  } catch (err) {
+    console.warn('No se pudo sincronizar precios directo en Supabase:', err);
+  }
+
+  // Sincronizar con /api/precios (Vercel Serverless)
+  try {
+    const resp = await fetch('/api/precios', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fisica: normalized.fisica,
+        digital: normalized.digital,
+        updatedBy: adminEmail
+      })
+    });
+    if (resp.ok) {
+      const json = await resp.json().catch(() => null);
+      if (json && json.success) {
+        syncedToApi = true;
+        if (json.syncedToSupabase) syncedToSupabase = true;
+      }
+    }
+  } catch (err) {
+    console.warn('Aviso al sincronizar /api/precios:', err);
+  }
+
+  return {
+    success: true,
+    prices: normalized,
+    syncedToSupabase,
+    syncedToApi,
+    message: syncedToSupabase
+      ? 'Precios guardados y sincronizados en la nube (Supabase) y en la tienda.'
+      : 'Precios guardados localmente y aplicados en la tienda. Para sincronización entre dispositivos, ejecutá la tabla productos_precios en Supabase.'
+  };
+}
+
+async function resetProductPrices(adminEmail = 'admin') {
+  return saveProductPrices({
+    fisica: { ...DEFAULT_PRODUCT_PRICES.fisica },
+    digital: { ...DEFAULT_PRODUCT_PRICES.digital }
+  }, adminEmail);
 }
 
 // Datos iniciales de demostración si el almacenamiento está vacío
@@ -387,6 +646,9 @@ function subscribeToSupabaseRealtime(callback) {
         console.log('⚡ Cambio en tiempo real (Digital):', payload);
         fetchOrdersFromSupabase().then(() => { if (typeof callback === 'function') callback(); });
       })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'productos_precios' }, () => {
+        fetchProductPrices().then(() => { if (typeof callback === 'function') callback(); });
+      })
       .subscribe((status) => {
         console.log('Estado de conexión Realtime Supabase:', status);
       });
@@ -431,9 +693,11 @@ function savePhysicalOrders(orders) {
 
 function addPhysicalOrder(data) {
   const orders = getPhysicalOrders();
+  const currentFisicaPrice = getProductPrices().fisica.precio;
+  const montoFinal = Number(data.monto) > 0 ? Number(data.monto) : currentFisicaPrice;
   const newOrder = {
-    id: 'FIS-' + Date.now(),
-    fecha: formatCurrentDateTime(),
+    id: data.id || ('FIS-' + Date.now()),
+    fecha: data.fecha || formatCurrentDateTime(),
     nombre: data.nombre || '',
     dni: data.dni || '',
     tel: data.tel || '',
@@ -443,8 +707,8 @@ function addPhysicalOrder(data) {
     provincia: data.provincia || '',
     cp: data.cp || '',
     notas: data.notas || '',
-    cuotas: data.cuotas || '1 pago de $150.000',
-    monto: 150000,
+    cuotas: data.cuotas || `1 pago de ${formatPriceARS(montoFinal)}`,
+    monto: montoFinal,
     estadoPago: data.estadoPago || 'Registrado',
     estadoDespacho: data.estadoDespacho || 'Pendiente',
     numeroGuia: data.numeroGuia || '',
@@ -490,14 +754,16 @@ function saveDigitalOrders(orders) {
 
 function addDigitalOrder(data) {
   const orders = getDigitalOrders();
+  const currentDigitalPrice = getProductPrices().digital.precio;
+  const montoFinal = Number(data.monto) > 0 ? Number(data.monto) : currentDigitalPrice;
   const newOrder = {
-    id: 'DIG-' + Date.now(),
-    fecha: formatCurrentDateTime(),
+    id: data.id || ('DIG-' + Date.now()),
+    fecha: data.fecha || formatCurrentDateTime(),
     nombre: data.nombre || '',
     email: data.email || '',
     tel: data.tel || '',
-    cuotas: data.cuotas || '1 pago de $50.000',
-    monto: 50000,
+    cuotas: data.cuotas || `1 pago de ${formatPriceARS(montoFinal)}`,
+    monto: montoFinal,
     estadoPago: data.estadoPago || 'Registrado',
     enviado: false,
     fechaEnvio: null,
@@ -651,15 +917,12 @@ function parseCuotasInfo(order) {
     montoPorCuota = Math.round(montoTotal / cantidadCuotas);
   }
 
-  // Precios oficiales Click Agro:
-  // Agenda Digital: $50.000 (1 pago de $50.000 o 2 pagos de $25.000)
-  // Agenda Física: $150.000 (1 pago de $150.000 o 3 pagos de $50.000 / 2 de $75.000)
+  // Precios vigentes Click Agro (fallback dinámico si la orden no trae monto propio)
+  const currentPrices = typeof getProductPrices === 'function' ? getProductPrices() : DEFAULT_PRODUCT_PRICES;
+  const fallbackTotal = esFisica ? currentPrices.fisica.precio : currentPrices.digital.precio;
+
   if (montoPorCuota === 0) {
-    if (esFisica) {
-      montoPorCuota = cantidadCuotas > 1 ? Math.round(150000 / cantidadCuotas) : 150000;
-    } else {
-      montoPorCuota = cantidadCuotas > 1 ? 25000 : 50000;
-    }
+    montoPorCuota = cantidadCuotas > 1 ? Math.round(fallbackTotal / cantidadCuotas) : fallbackTotal;
   }
 
   // Formato prolijo para títulos y badges en el panel administrativo
@@ -670,7 +933,7 @@ function parseCuotasInfo(order) {
       textoFormateado += ` (${cuotasText})`;
     }
   } else if (cuotasText.toLowerCase().includes('1 pago') || cuotasText.toLowerCase().includes('pago único')) {
-    const valorUnico = esFisica ? 150000 : 50000;
+    const valorUnico = montoTotal > 0 ? montoTotal : (montoPorCuota > 0 ? montoPorCuota : fallbackTotal);
     textoFormateado = `1 pago de $${valorUnico.toLocaleString('es-AR')}`;
   }
 
@@ -694,7 +957,9 @@ function calculateRevenueBreakdown() {
   let cuotasFisicaCobradas = 0;
   let cuotasDigitalCobradas = 0;
 
-  // 1. Agenda Física: $150.000 en 1 pago o 3 cuotas de $50.000
+  const currentPrices = typeof getProductPrices === 'function' ? getProductPrices() : DEFAULT_PRODUCT_PRICES;
+
+  // 1. Agenda Física: usa el monto histórico del pedido o el precio vigente configurado
   fisicaOrders.forEach(order => {
     const info = parseCuotasInfo(order);
     const pagadas = getOrderCuotasPagadas(order.id, order);
@@ -703,19 +968,19 @@ function calculateRevenueBreakdown() {
     if (totalCuotas <= 1) {
       const isPaid = pagadas.length > 0 || order.estadoPago === 'Confirmado' || order.estado_pago === 'Confirmado';
       if (isPaid) {
-        const monto = Number(order.monto) > 0 ? Number(order.monto) : 150000;
+        const monto = Number(order.monto) > 0 ? Number(order.monto) : currentPrices.fisica.precio;
         totalFisica += monto;
         cuotasFisicaCobradas += 1;
       }
     } else {
-      const valorCuota = info.montoPorCuota > 0 ? info.montoPorCuota : 50000;
+      const valorCuota = info.montoPorCuota > 0 ? info.montoPorCuota : getInstallmentAmount(currentPrices.fisica.precio, totalCuotas);
       const cantPagadas = Math.min(pagadas.length, totalCuotas);
       totalFisica += (cantPagadas * valorCuota);
       cuotasFisicaCobradas += cantPagadas;
     }
   });
 
-  // 2. Agenda Digital: $50.000 en 1 pago o 2 cuotas de $25.000
+  // 2. Agenda Digital: usa el monto histórico del pedido o el precio vigente configurado
   digitalOrders.forEach(order => {
     const info = parseCuotasInfo(order);
     const pagadas = getOrderCuotasPagadas(order.id, order);
@@ -724,12 +989,12 @@ function calculateRevenueBreakdown() {
     if (totalCuotas <= 1) {
       const isPaid = pagadas.length > 0 || order.estadoPago === 'Confirmado' || order.estado_pago === 'Confirmado';
       if (isPaid) {
-        const monto = Number(order.monto) > 0 ? Number(order.monto) : 50000;
+        const monto = Number(order.monto) > 0 ? Number(order.monto) : currentPrices.digital.precio;
         totalDigital += monto;
         cuotasDigitalCobradas += 1;
       }
     } else {
-      const valorCuota = info.montoPorCuota > 0 ? info.montoPorCuota : 25000;
+      const valorCuota = info.montoPorCuota > 0 ? info.montoPorCuota : getInstallmentAmount(currentPrices.digital.precio, totalCuotas);
       const cantPagadas = Math.min(pagadas.length, totalCuotas);
       totalDigital += (cantPagadas * valorCuota);
       cuotasDigitalCobradas += cantPagadas;

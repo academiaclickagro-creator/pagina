@@ -94,6 +94,7 @@ const jsAuditFiles = [
   'clickagro-store.js',
   'clickagro-mailer.js',
   'api/pedidos.js',
+  'api/precios.js',
   'api/send-agenda.js'
 ];
 

@@ -32,6 +32,7 @@ const jsFiles = [
   'clickagro-mailer.js',
   'clickagro-store.js',
   'api/pedidos.js',
+  'api/precios.js',
   'api/send-agenda.js'
 ];
 
@@ -67,7 +68,7 @@ for (const relPath of jsonFiles) {
 
 // 3. Validar consistencia de APIs serverless
 console.log('\n3. Verificando buenas prácticas en endpoints /api/...');
-const apiFiles = ['api/pedidos.js', 'api/send-agenda.js'];
+const apiFiles = ['api/pedidos.js', 'api/precios.js', 'api/send-agenda.js'];
 for (const relPath of apiFiles) {
   const fullPath = path.join(rootDir, relPath);
   if (fs.existsSync(fullPath)) {

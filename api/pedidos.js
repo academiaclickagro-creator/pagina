@@ -359,6 +359,8 @@ export default async function handler(req, res) {
           });
         }
 
+        const defaultFisicaMonto = Number(global.__CLICKAGRO_PRECIOS_MEMORIA__?.fisica?.precio) || 150000;
+        const montoFisica = Number(monto) > 0 ? Number(monto) : defaultFisicaMonto;
         nuevoPedido = {
           id: orderId,
           fecha: fechaFormatted,
@@ -373,8 +375,8 @@ export default async function handler(req, res) {
           provincia: provEnvio,
           cp: cpEnvio,
           notas: (notas || '').trim(),
-          cuotas: cuotas || '1 pago de $150.000',
-          monto: Number(monto) || 150000,
+          cuotas: cuotas || `1 pago de $${montoFisica.toLocaleString('es-AR')}`,
+          monto: montoFisica,
           tipo: 'fisica',
           estadoPago: 'Registrado',
           estadoDespacho: 'Pendiente',
@@ -415,6 +417,8 @@ export default async function handler(req, res) {
         }
 
         const orderId = `DIG-${uniqueSuffix}`;
+        const defaultDigitalMonto = Number(global.__CLICKAGRO_PRECIOS_MEMORIA__?.digital?.precio) || 50000;
+        const montoDigital = Number(monto) > 0 ? Number(monto) : defaultDigitalMonto;
         nuevoPedido = {
           id: orderId,
           fecha: fechaFormatted,
@@ -422,8 +426,8 @@ export default async function handler(req, res) {
           email: finalEmail,
           telefono: finalTel,
           tel: finalTel,
-          cuotas: cuotas || '1 pago de $50.000',
-          monto: Number(monto) || 50000,
+          cuotas: cuotas || `1 pago de $${montoDigital.toLocaleString('es-AR')}`,
+          monto: montoDigital,
           tipo: 'digital',
           estadoPago: 'Registrado',
           enviado: false,
